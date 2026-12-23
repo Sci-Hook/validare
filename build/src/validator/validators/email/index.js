@@ -37,7 +37,9 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.validate_email = validate_email;
-var regex = '^[\\w-\\.]+@(?<service>[\\w-]+\\.+[\\w-]{2,4}$)';
+// Alan adı birden fazla seviyeli olabilir (ör. ogrenci.edu.tr) ve uzantı 4 karakterden uzun olabilir (ör. .online).
+// services listesi verilmişse karşılaştırma @ işaretinden sonraki alan adının tamamıyla yapılır.
+var regex = '^[\\w.+-]+@(?<service>(?:[\\w-]+\\.)+[\\w-]{2,})$';
 function validate_email(schema, value) {
     var _this = this;
     return new Promise(function (resolve, reject) { return __awaiter(_this, void 0, void 0, function () {

@@ -1,3 +1,5 @@
+import { secure_random_int } from '../functions/secure-random';
+
 export function randomize(options:{min?:number|string,max?:number|string,len?:number|string}) : number|void {
     
     if (typeof options.min != 'number') {
@@ -22,7 +24,7 @@ export function randomize(options:{min?:number|string,max?:number|string,len?:nu
         max = options.len;
     }
 
-    var number = Math.floor(Math.random() * (max - min) + min);
+    var number = min + secure_random_int(max - min);
 
     return number;
 

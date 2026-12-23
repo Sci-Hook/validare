@@ -1,6 +1,8 @@
 import { email_schemas} from "../../../types/schemas";
 
-const regex = '^[\\w-\\.]+@(?<service>[\\w-]+\\.+[\\w-]{2,4}$)';
+// Alan adı birden fazla seviyeli olabilir (ör. ogrenci.edu.tr) ve uzantı 4 karakterden uzun olabilir (ör. .online).
+// services listesi verilmişse karşılaştırma @ işaretinden sonraki alan adının tamamıyla yapılır.
+const regex = '^[\\w.+-]+@(?<service>(?:[\\w-]+\\.)+[\\w-]{2,})$';
 
 export function validate_email(schema:email_schemas,value) {
     return new Promise<'no_error'|'invalid'|'services'>(async (resolve, reject) => {

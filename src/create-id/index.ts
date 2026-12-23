@@ -1,6 +1,7 @@
 import { get_remote_loaded_schemas } from '../functions/remote-load';
 import {schema} from '../types/schema';
 import {presets_characters} from './presets';
+import { secure_random_int } from '../functions/secure-random';
 
 var presets_characters_keys = Object.keys(presets_characters);
 
@@ -12,7 +13,7 @@ function makeid(length, characters) {
     const charactersLength = characters.length;
     let counter = 0;
     while (counter < length) {
-        result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        result += characters.charAt(secure_random_int(charactersLength));
         counter += 1;
     }
     return result;

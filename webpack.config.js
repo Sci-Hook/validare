@@ -14,7 +14,8 @@ module.exports = {
         fallback: {
             fs: false, // fs modülünü tamamen devre dışı bırak
             path: false, // path modülünü devre dışı bırak
-            express: false
+            express: false,
+            crypto: false // Tarayıcıda globalThis.crypto kullanılır (src/functions/secure-random.ts)
         },
     }
 };  

@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.randomize = randomize;
+var secure_random_1 = require("../functions/secure-random");
 function randomize(options) {
     if (typeof options.min != 'number') {
         return console.error('To use random number, the min_length property must take a number type value.');
@@ -22,6 +23,6 @@ function randomize(options) {
     else {
         max = options.len;
     }
-    var number = Math.floor(Math.random() * (max - min) + min);
+    var number = min + (0, secure_random_1.secure_random_int)(max - min);
     return number;
 }

@@ -39,6 +39,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.create_id = create_id;
 var remote_load_1 = require("../functions/remote-load");
 var presets_1 = require("./presets");
+var secure_random_1 = require("../functions/secure-random");
 var presets_characters_keys = Object.keys(presets_1.presets_characters);
 function makeid(length, characters) {
     if (!length) {
@@ -48,7 +49,7 @@ function makeid(length, characters) {
     var charactersLength = characters.length;
     var counter = 0;
     while (counter < length) {
-        result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        result += characters.charAt((0, secure_random_1.secure_random_int)(charactersLength));
         counter += 1;
     }
     return result;
